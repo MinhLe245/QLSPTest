@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="d-flex flex-column align-items-center justify-content-center vh-100 text-center bg-light">
+    <h1 class="display-4 fw-bold mb-4">Chào mừng đến với trang quản lí sản phẩm </h1>
+    
+
+    <div class="d-flex gap-4">
+        <a asp-controller="Category" asp-action="Index" class="btn btn-primary btn-lg shadow-sm rounded-pill">
+            <i class="fa-solid fa-list-ul me-2"></i> Danh mục
+        </a>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-success btn-lg shadow-sm rounded-pill">
+            <i class="fa-solid fa-boxes-stacked me-2"></i> Sản phẩm
+        </a>
+    </div>
+</div>

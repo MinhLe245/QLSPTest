@@ -1,0 +1,84 @@
+﻿@using QLSPNhom2.ViewModel
+@model ProductViewModel
+
+@if (Model.Products != null && Model.Products.Count > 0)
+{
+    int index = (Model.PageIndex - 1) * Model.PageSize;
+
+    <div class="row g-4">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-sm-6 col-md-4">
+                <div class="card h-100 text-center p-3 shadow-sm position-relative"
+                     style="border-radius: 1rem; transition: transform 0.2s;"
+                     onmouseover="this.style.transform='translateY(-5px)';"
+                     onmouseout="this.style.transform='translateY(0)';">
+
+                    <!-- STT Badge -->
+                    <div class="position-absolute top-0 start-0 m-2 badge bg-primary text-white rounded-pill shadow-sm">STT:@(++index)</div>
+
+                    <!-- Avatar -->
+                    @if (!string.IsNullOrEmpty(product.Avatar))
+                    {
+                        <img src="@product.Avatar" class="mx-auto d-block mb-3"
+                             style="width:140px; height:140px; object-fit:cover; border-radius:0.75rem;" />
+                    }
+
+                    <!--Ma sp-->
+                    <h5 class="fw-semibold mb-1">Mã SP: @product.Id</h5>
+                    <!-- Tên sản phẩm -->
+                    <h5 class="fw-semibold mb-1">@product.Name</h5>
+                     
+
+                    <!-- Danh mục -->
+                    <div class="text-muted mb-1">Danh mục: @product.NameCategory</div>
+
+                    <!-- Số lượng & Giá -->
+                    <div class="mb-2">
+                       Số lượng: @product.Quantity <br />
+                        Giá: @product.Price.ToString("N0")
+                    </div>
+
+                    <!-- Nút Sửa / Xóa -->
+                    <div class="d-flex justify-content-center gap-2">
+                        <button data-bs-toggle="modal" data-bs-target="#updateModal_@product.Id"
+                                class="btn btn-sm btn-primary rounded-pill shadow-sm">
+                            <i class="fa-solid fa-pencil me-1"></i> Sửa
+                        </button>
+                        <button data-bs-toggle="modal" data-bs-target="#deleteModal_@product.Id"
+                                class="btn btn-sm btn-danger rounded-pill shadow-sm">
+                            <i class="fa-solid fa-trash me-1"></i> Xóa
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-end mb-0">
+            <li class="page-item @((Model.PageIndex == 1) ? "disabled" : "")">
+                <a asp-action="Index" asp-route-pageIndex="@(Model.PageIndex - 1)"
+                   asp-route-pageSize="@Model.PageSize" class="page-link">Trang trước</a>
+            </li>
+            @for (int i = 1; i <= Model.PageCount; i++)
+            {
+                <li class="page-item @((Model.PageIndex == i) ? "active" : "")">
+                    <a asp-action="Index" asp-route-pageIndex="@i"
+                       asp-route-pageSize="@Model.PageSize" class="page-link">@i</a>
+                </li>
+            }
+            <li class="page-item @((Model.PageIndex == Model.PageCount) ? "disabled" : "")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-pageIndex="@(Model.PageIndex + 1)" asp-route-pageSize="@Model.PageSize">Trang sau</a>
+            </li>
+        </ul>
+    </nav>
+}
+else
+{
+    <div class="alert alert-info text-center">
+        Không có sản phẩm nào cả
+    </div>
+}

@@ -1,0 +1,38 @@
+﻿@using QLSPNhom2.ViewModel
+@model ProductViewModel
+
+
+<!-- Modal Delete -->
+<div class="modal fade" id="deleteModal_@Model.Response.Id" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form asp-action="Delete" asp-controller="Product" method="post">
+            <div class="modal-content rounded-4 shadow">
+                <!-- Modal Header -->
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title fw-bold" id="exampleModalLabel">
+                        <i class="fa-solid fa-trash me-2"></i> Xóa danh mục sản phẩm
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body">
+                    <p class="fw-semibold">Bạn có chắc là muốn xóa danh mục này không?</p>
+                  
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+                    <input type="hidden" asp-for="Request.Id" value="@Model.Response.Id" />
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fa-solid fa-xmark me-1"></i> Bỏ qua
+                    </button>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fa-solid fa-check me-1"></i> Đồng ý
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

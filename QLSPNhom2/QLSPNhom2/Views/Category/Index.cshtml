@@ -1,0 +1,40 @@
+﻿@model QLSPNhom2.ViewModel.CategoryViewModel
+
+<h1 class="mb-4 text-center text-primary">
+   Danh sách Danh mục Sản phẩm
+</h1>
+
+<!-- Thanh nút chức năng -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <form asp-controller="Category" asp-action="Index" method="post" class="d-flex w-50">
+        <input name="keyWord" class="form-control me-2" type="text" placeholder="🔍 Nhập từ khóa cần tìm" />
+        <button type="submit" class="btn btn-success">
+            <i class="fa-solid fa-magnifying-glass"></i> Tìm kiếm
+        </button>
+    </form>
+
+    <button data-bs-toggle="modal" data-bs-target="#createModal" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i> Thêm mới
+    </button>
+</div>
+
+<!-- Danh sách -->
+<div class="card shadow-sm rounded-3">
+    <div class="card-body">
+        <partial name="_List" model="@Model" />
+    </div>
+</div>
+
+<!-- Modal Thêm -->
+<partial name="_Create" model="@Model" />
+
+<!-- Modal Sửa & Xóa -->
+@if (Model.Categories != null)
+{
+    foreach (var cat in Model.Categories)
+    {
+        Model.Response = cat;
+        <partial name="_Update" model="@Model" />
+        <partial name="_Delete" model="@Model" />
+    }
+}

@@ -1,0 +1,134 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+/* ===== Sidebar card ===== */
+.card {
+    background: #f8f9fa;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    padding: 1rem;
+}
+
+/* ===== Sidebar danh mục ===== */
+.list-group {
+    margin: 0;
+    padding: 0;
+}
+
+.list-group-item {
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+    .list-group-item a {
+        text-decoration: none;
+        color: #333;
+        display: block;
+        width: 100%;
+    }
+
+    .list-group-item:hover {
+        background-color: #e0f7fa;
+    }
+
+/* ===== Highlight category đang chọn ===== */
+.active-category {
+    background-color: #0dcaf0 !important;
+    color: white !important;
+    font-weight: 600;
+}
+
+    .active-category a {
+        color: white !important;
+    }
+
+/* ===== Sidebar full height bằng list sản phẩm ===== */
+.col-md-3 {
+    display: flex;
+}
+
+    .col-md-3 .card {
+        flex: 1;
+    }
+
+/* ===== Responsive font ===== */
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+}
+.product-card {
+    background: #f8f9fa;
+    border-radius: 1rem;
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 100%;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+.product-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+/* Nút Thêm sản phẩm đẹp */
+.btn-add {
+    border-radius: 1rem; /* Bo tròn */
+    padding: 0.5rem 1.5rem; /* Kích thước lớn vừa đủ */
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+}
+
+    .btn-add:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        background-color: #28a745; /* Màu xanh đậm hơn khi hover */
+    }
+
+    .btn-add i {
+        transition: transform 0.2s;
+    }
+
+    .btn-add:hover i {
+        transform: rotate(20deg); /* Icon xoay nhẹ khi hover */
+    }
+.product-avatar {
+    width: 150px; /* tăng từ 100px lên 150px */
+    height: 150px; /* tăng từ 100px lên 150px */
+    border-radius: 0.75rem;
+    object-fit: cover;
+}

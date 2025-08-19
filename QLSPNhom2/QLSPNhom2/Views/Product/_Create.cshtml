@@ -1,0 +1,58 @@
+﻿@using QLSPNhom2.ViewModel
+@model ProductViewModel
+
+<form id="createForm" asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="modal-content rounded-4 shadow">
+        <!-- Modal Header -->
+        <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title fw-bold" id="exampleModalLabel">
+                <i class="fa-solid fa-plus-circle me-2"></i> Thêm mới sản phẩm
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="modal-body">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Danh mục <span class="text-danger">*</span></label>
+                <select asp-for="Request.IdCategory" class="form-select">
+                    @if (Model.Categories != null)
+                    {
+                        foreach (var cat in Model.Categories)
+                        {
+                            <option value="@cat.Id">@cat.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tên sản phẩm <span class="text-danger">*</span></label>
+                <input asp-for="Request.Name" type="text" class="form-control" placeholder="Nhập tên sản phẩm" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Giá sản phẩm <span class="text-danger">*</span></label>
+                <input asp-for="Request.Price" type="number" step="0.1" class="form-control" placeholder="Nhập giá sản phẩm" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Số lượng sản phẩm <span class="text-danger">*</span></label>
+                <input asp-for="Request.Quantity" type="number" class="form-control" placeholder="Nhập số lượng" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Hình sản phẩm <span class="text-danger">*</span></label>
+                <input asp-for="Request.FormFileAvatar" type="file" accept="image/*" class="form-control" />
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bỏ qua</button>
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-check me-2"></i> Đồng ý
+            </button>
+        </div>
+    </div>
+</form>
